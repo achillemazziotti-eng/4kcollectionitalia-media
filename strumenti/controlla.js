@@ -5,7 +5,6 @@ T.forEach((t,i)=>{const n=t.titolo||'riga '+(i+1),e=m=>err.push(n+': '+m);
  for(const k of['titolo','info','link'])if(!t[k])e('manca '+k);
  if(t.data===undefined||(t.data&&!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(t.data)))e('data non valida');
  if(t.post&&!/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(t.post))e('post non valido');
- if(/amazon\.it/.test(t.link)&&!/tag=paginafaceb0e-21/.test(t.link))e('manca il tag affiliato');
  if(t.img&&!fs.existsSync(R+'/cover/'+t.img))e('manca cover/'+t.img)});
 const S=T.map(t=>t.titolo.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
 S.forEach((k,i)=>{if(S.indexOf(k)!==i)err.push(T[i].titolo+': titolo doppio')});

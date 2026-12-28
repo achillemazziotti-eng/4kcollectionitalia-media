@@ -139,7 +139,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-block:22px 40px;
 /* ============ ELENCO TITOLI ============
 Per aggiungere un titolo basta una riga qui, in qualunque punto: la pagina ordina da sola
 (dalla data più lontana alla più vecchia) e sposta da sola i titoli da "In arrivo" a "Già uscite".
-  titolo, info, link  obbligatori
+  titolo, info, link  obbligatori (il tag affiliato nel link si aggiunge da solo)
   data     "AAAA-MM-GG" di uscita; "" = data da annunciare
   post     "AAAA-MM-GG" del post Instagram: dalle 19:30 di quel giorno il titolo va in apertura
            (altro orario: "AAAA-MM-GGT21:00")
@@ -219,7 +219,10 @@ const tra=t=>t.gg===1?'domani':`tra ${t.gg} giorni`;
 const quando=t=>t.uscito?'Già disponibile':!t.data?'Data da annunciare':t.gg===0?'Disponibile da oggi':t.gg<0?'Uscito il '+estesa(t):t.gg<=21?`${breve(t)}, ${tra(t)}`:'Esce il '+breve(t);
 const nome=t=>{const[a,...b]=t.titolo.split(' · ');return esc(a)+(b.length?` <small>${esc(b.join(' · '))}</small>`:'')};
 const cta=t=>t.fuori?'Vedi su Amazon':'Preordina';
-const attr=t=>`href="${esc(t.link)}" target="_blank" rel="noopener sponsored" style="--c:${esc(t.colore||'#555')}"`;
+/* Il tag affiliato si aggiunge da solo a ogni link amazon.it (i link brevi link.amazon lo contengono già) */
+const TAG='paginafaceb0e-21';
+const conTag=l=>{try{const u=new URL(l);if(/(^|\.)amazon\.it$/.test(u.hostname))u.searchParams.set('tag',TAG);return u.href}catch{return l}};
+const attr=t=>`href="${esc(conTag(t.link))}" target="_blank" rel="noopener sponsored" style="--c:${esc(t.colore||'#555')}"`;
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const s=i.closest('.shelf');if(s){s.className='shelf testo';s.textContent=i.dataset.t}else i.closest('.pic')?.remove()},true);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const chiave=t=>norm(t.titolo).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
