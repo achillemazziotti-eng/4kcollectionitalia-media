@@ -1,516 +1,280 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>4K Collection Italia</title>
-<link rel="icon" href="img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<meta name="description" content="Uscite, steelbook e preordini 4K Ultra HD in Italia: tutti i titoli dei post di @4kcollectionitalia.">
+<meta property="og:title" content="4K Collection Italia"><meta property="og:description" content="Uscite, steelbook e preordini 4K Ultra HD in Italia."><meta property="og:type" content="website"><meta property="og:image" content="https://achillemazziotti-eng.github.io/4kcollectionitalia-media/img/anteprima.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0e10">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="font/bebas.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Layout: a single narrow column of disc "spines", one per title, phone-first */
-:root{
-  --bg:#0c0c10; --surface:#17171d; --line:#2a2a34; --fg:#f2f2f4; --muted:#a3a3b0; --gold:#d4af37;
-  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
-  color-scheme:dark;
-}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding-inline:16px;padding-block:40px 56px;display:grid;gap:28px}
-header{display:grid;gap:10px;text-align:left}
-.logo{font-family:var(--display);font-weight:900;font-size:clamp(56px,16vw,88px);line-height:.9;letter-spacing:.01em;text-wrap:balance}
-.logo span{color:var(--gold);display:block;font-size:.42em;letter-spacing:.12em}
-.tag{color:var(--muted)}
-.sec{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:8px}
-.list{display:grid;gap:12px}
-a.item{display:grid;grid-template-columns:8px 1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 16px 16px 0;color:inherit;text-decoration:none;transition:border-color .15s}
-a.item:hover,a.item:focus-visible{border-color:var(--gold);outline:none}
-.spine{align-self:stretch;background:var(--gold);border-radius:6px 0 0 6px}
-.info{min-width:0;display:grid;gap:2px}
-.title{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.1}
-.meta{color:var(--muted);font-size:14px}
-.date{font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
-.go{font-weight:600;font-size:14px;color:var(--bg);background:var(--gold);padding:8px 12px;border-radius:4px;white-space:nowrap}
-.store{display:grid;gap:4px;background:var(--gold);color:var(--bg);border-radius:6px;padding:16px;text-decoration:none}
-.store b{font-family:var(--display);font-size:26px;line-height:1.1}
-.store span{font-size:14px}
-.store:hover,.store:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
-@media (prefers-reduced-motion:reduce){a.item{transition:none}}
+@font-face{font-family:Bebas;src:url(font/bebas.woff2) format("woff2");font-display:swap}
+@font-face{font-family:RobotoV;src:url(font/roboto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#0e0e10;--panel:#1a1a1c;--line:#34343a;--ink:#f6f4ee;--soft:#b9b7b0;--y:#f4c22f;--g:max(16px,env(safe-area-inset-left))}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 RobotoV,Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+h1,h2,h3,.btn,.when{font-family:Bebas,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1}
+.in{max-width:1120px;margin:auto;padding-inline:var(--g)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:6px}
+
+/* Testata + ultimo post */
+.hero{position:relative;overflow:hidden;background:var(--bg);isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--c,#444);opacity:.55;clip-path:polygon(66% 0,100% 0,100% 100%,30% 100%);transition:background .6s}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e0e1000 40%,#0e0e10)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px 8px}
+h1{font-size:30px;letter-spacing:.01em}h1 b{font-weight:400;color:var(--y)}
+.ig{font-size:14px;color:var(--ink);padding:13px 0}
+.now{display:grid;gap:4px 40px;padding-bottom:26px}
+.now .pic{display:grid;place-items:center;height:min(46vh,390px);perspective:1100px;margin-block:4px 18px}
+.float{position:relative;height:100%;display:grid;place-items:center;animation:drop .8s cubic-bezier(.2,.9,.25,1) both}
+.float img{max-height:min(46vh,390px);max-width:min(86vw,460px);width:auto;filter:drop-shadow(0 22px 24px #000a)}
+.foil{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
+.foil i{position:absolute;inset:-20% -60%;background:linear-gradient(105deg,#fff0 42%,#ffffff8c 50%,#fff0 58%);transform:translateX(-60%);animation:foil 5s 1s ease-in-out infinite}
+.now h2 small{display:block;font-size:.5em;margin-top:6px;color:#dedbd2}
+.now.bianco .float{height:auto}.now.bianco .float img{background:#fff;border-radius:8px;padding:12px}
+@media(max-width:699px){.now.largo .pic{height:auto;margin:14px 0 20px}.now.largo .float img{max-width:100%}}
+.via .foil i{animation-play-state:paused}
+.now .lab{font-size:15px;color:var(--ink)}
+.now h2{font-size:clamp(46px,13vw,84px);line-height:.92;text-wrap:balance;margin:6px 0 8px}
+.now p{color:#dedbd2;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--y);color:#111;font-size:24px;padding:15px 22px 12px;min-height:52px;border-radius:6px;transition:transform .15s,background .15s}
+.btn svg{width:20px;height:20px;margin-top:-3px;transition:transform .2s}
+a:hover .btn svg,.btn:hover svg{transform:translateX(4px)}a:active .btn,.btn:active{transform:scale(.97)}
+@media(max-width:699px){.now .btn{width:100%}}
+
+.fila{display:flex;gap:10px}.fila .btn{flex:1}.fila .manda{position:static;flex:0 0 52px;height:52px;border-radius:6px;background:#0e0e10a6;box-shadow:inset 0 0 0 2px #f6f4ee66}.fila .manda span{background:none}.fila .manda svg{width:21px;height:21px}
+.avviso{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,90px);opacity:0;background:var(--ink);color:#111;border-radius:8px;padding:12px 18px;font-size:15px;max-width:calc(100vw - 32px);overflow-wrap:anywhere;transition:transform .25s,opacity .25s;pointer-events:none}.avviso.su{transform:translate(-50%,0);opacity:1}
+
+/* Ultimi post */
+.rail{padding-block:10px 26px}
+.rail h2,.mese{font-size:30px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:14px var(--g) 4px;margin-inline:calc(var(--g)*-1);scroll-padding-left:var(--g)}
+.strip::-webkit-scrollbar{display:none}
+.strip a{flex:0 0 134px;scroll-snap-align:start}
+.strip .shelf{height:158px}
+.strip .when{margin:10px 0 -6px}
+.strip b{display:block;font-weight:600;font-size:14px;line-height:1.25;margin-top:10px}
+
+/* Mensola: la copertina poggia su un ripiano illuminato dal suo colore */
+.shelf{position:relative;display:flex;align-items:flex-end;justify-content:center;height:216px;padding:14px 12px 0;border-radius:8px 8px 0 0;overflow:hidden;
+ background:radial-gradient(90% 85% at 50% 100%,color-mix(in srgb,var(--c,#555) 75%,transparent),transparent 75%),var(--panel);border-bottom:5px solid #46454a}
+.shelf img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;object-position:bottom;transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.shelf.pieno{padding:0}.shelf.pieno img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center}
+.shelf.bianco{background:#fff;align-items:center;padding:10px}.shelf.bianco img{object-position:center}
+.shelf.testo{align-items:center;background:var(--y);color:#111;font:34px/.95 Bebas,Impact,sans-serif;text-align:center;padding:12px}
+a:hover .shelf img,.card:hover .shelf img,.card:active .shelf img{transform:scale(1.05) rotate(-1.2deg)}.shelf.pieno img{transform-origin:center}a:hover .shelf.pieno img,.card:hover .shelf.pieno img{transform:scale(1.05)}
+
+/* Vetrina */
+.shop{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--y);color:#111;border-radius:8px;padding:18px;margin-bottom:34px;transition:transform .15s}
+.shop:active{transform:scale(.985)}
+.shop h2{font-size:28px;margin-bottom:4px}.shop p{font-size:15px;line-height:1.35}.shop svg{width:30px;height:30px;flex:none}
+
+/* Filtri */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px}.bar .in::-webkit-scrollbar{display:none}
+.bar button{flex:none;font:500 14px RobotoV,Roboto,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 12px;cursor:pointer;transition:background .2s,color .2s}
+.bar button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.find{display:block;margin-top:18px}
+.find input{width:100%;font:16px RobotoV,Roboto,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;height:50px;padding:0 16px}
+.find input::placeholder{color:var(--soft)}
+
+/* Griglia */
+.mese{margin:32px 0 14px}.mese span{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-auto-flow:dense}
+.card{position:relative;display:flex;flex-direction:column;background:var(--panel);border-radius:8px}
+.card.largo{grid-column:span 2}
+.card.largo .shelf{height:190px}
+.txt{display:flex;flex-direction:column;flex:1;padding:12px 12px 12px}
+.when{color:var(--y);font-size:18px;margin-bottom:5px}
+.card h3{font-size:25px;line-height:1.02;text-wrap:balance}
+.card p{font-size:14px;line-height:1.35;color:var(--soft);margin:5px 0 12px}
+.card h3 small{display:block;font-size:19px;color:#dedbd2;margin-top:3px}
+.card .btn{white-space:nowrap;margin-top:auto;font-size:19px;min-height:44px;padding:11px 10px 8px;width:100%}
+.card .btn:after{content:"";position:absolute;inset:0;z-index:1}.card .btn:active{transform:none}
+.manda{position:absolute;right:4px;top:4px;z-index:2;width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}.manda span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0e0e10d9;transition:transform .15s}.manda:active span{transform:scale(.9)}.manda svg{width:17px;height:17px}
+.nota{border-top:1px solid var(--line);padding-top:9px;margin-bottom:12px;font-size:14px;line-height:1.35;color:var(--ink)}.nota b{color:var(--y);font-weight:600}
+.card.su .btn{background:transparent;color:var(--y);box-shadow:inset 0 0 0 2px var(--y)}
+.card.entra{animation:su .5s cubic-bezier(.2,.8,.3,1) both}
+.btn{border:0;cursor:pointer}.piu{width:100%;margin-top:24px;border:0;cursor:pointer;background:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.vuoto{padding:36px 0;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-block:22px 40px;color:var(--soft);font-size:14px}
+@media(max-width:699px){.card.solo{grid-column:span 2;flex-direction:row}.card.solo .manda{right:auto;left:calc(44% - 48px)}.card.solo .shelf{flex:0 0 44%;border-radius:8px 0 0 0;height:auto;min-height:216px;max-height:260px}}
+@media(min-width:700px){.fila .btn{flex:none}.now{grid-template-columns:1fr 1fr;align-items:center;padding-block:10px 40px}.now .pic{order:2;height:440px;margin:0}.float img{max-height:430px;max-width:100%}.float{max-width:100%}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.shelf{height:250px}.card.largo .shelf{height:250px}.strip a{flex-basis:170px}.strip .shelf{height:190px}.now .btn{justify-self:start}}
+@keyframes drop{from{opacity:0;transform:translateY(26px) rotateY(-38deg)}}
+@keyframes foil{0%,35%{transform:translateX(-60%)}75%,100%{transform:translateX(60%)}}
+@keyframes su{from{opacity:.01;transform:translateY(22px)}}
+@media(max-width:379px){h1{font-size:26px}.ig{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.foil{display:none}}
 </style></head><body>
 
-<div class="wrap">
-  <header>
-    <div class="logo">4K<span>COLLECTION ITALIA</span></div>
-    <p class="tag">Edizioni home video 4K UHD in Italia: uscite, steelbook e preordini.</p>
-  </header>
+<header class="hero" id="hero">
+  <div class="in">
+    <div class="top"><h1><b>4K</b> Collection Italia</h1><a class="ig" href="https://www.instagram.com/4kcollectionitalia/">@4kcollectionitalia</a></div>
+    <div id="now"></div>
+  </div>
+</header>
 
-  <a class="store" href="https://www.amazon.it/shop/paginafaceb0e" target="_blank" rel="noopener sponsored">
-    <b>La mia vetrina Amazon</b>
-    <span>Liste con i prodotti che uso davvero: 4K, accessori per collezionisti, Pokémon TCG</span>
+<main class="in">
+  <section class="rail" id="rail"><h2>Dagli ultimi post</h2><div class="strip" id="strip"></div></section>
+  <section class="rail" id="prossime"><h2 id="prossimeT"></h2><div class="strip" id="stripP"></div></section>
+  <a class="shop" href="https://www.amazon.it/shop/paginafaceb0e" target="_blank" rel="noopener sponsored">
+    <div><h2>La mia vetrina Amazon</h2><p>I prodotti che uso davvero: 4K, accessori per collezionisti, Pokémon TCG</p></div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
   </a>
+</main>
 
-  <section class="list" aria-labelledby="s1">
-    <h2 class="sec" id="s1">In preordine</h2>
-    <a class="item" href="https://www.amazon.it/dp/B0HGY41YFB?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 26 ottobre 2026</span>
-        <span class="title">Ritorno al Futuro · La Trilogia</span>
-        <span class="meta">Steelbook limitata · 3 4K UHD + 5 Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0H98Z3G4L?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 26 ottobre 2026</span>
-        <span class="title">Pet Sematary · Cimitero vivente</span>
-        <span class="meta">Steelbook 4K UHD + Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HG1BBNVC?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 26 ottobre 2026</span>
-        <span class="title">Un lupo mannaro americano a Londra</span>
-        <span class="meta">Steelbook 45° anniversario · 4K UHD + Blu-ray</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0H6PW14T3?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 26 ottobre 2026</span>
-        <span class="title">L'ululato · The Howling</span>
-        <span class="meta">Limited Midnight Classics · 4K + Blu-ray + CD</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HC3HBC7R?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 28 ottobre 2026</span>
-        <span class="title">Robin Hood · Icon Collection</span>
-        <span class="meta">4K UHD + Blu-ray · steelbook + metal card</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HC3DJ46J?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 28 ottobre 2026</span>
-        <span class="title">Apocalypse Now · Icon Collection</span>
-        <span class="meta">4 dischi 4K UHD · steelbook + metal card + slipcase</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HCCG182H?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 29 ottobre 2026</span>
-        <span class="title">Venerdì 13</span>
-        <span class="meta">Steelbook 4K UHD</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HCCD3YMB?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 29 ottobre 2026</span>
-        <span class="title">Intervista col vampiro</span>
-        <span class="meta">Steelbook 4K UHD</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HCCKVF18?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 29 ottobre 2026</span>
-        <span class="title">La piccola bottega degli orrori</span>
-        <span class="meta">Steelbook 4K Ultimate Collector's</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HCCQRC7J?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 29 ottobre 2026</span>
-        <span class="title">80's Horror Collection</span>
-        <span class="meta">5 steelbook 4K UHD in cofanetto</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HC3VF3HD?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 4 novembre 2026</span>
-        <span class="title">Terminator 2 · Icon Collection</span>
-        <span class="meta">4K UHD + 3 Blu-ray · steelbook + metal card</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HK8DHC4D?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 10 novembre 2026</span>
-        <span class="title">Shrek · Steelbook 25° anniversario</span>
-        <span class="meta">4K UHD + Blu-ray</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HK8FMZLR?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 10 novembre 2026</span>
-        <span class="title">Shrek · Collector's 25° anniversario</span>
-        <span class="meta">Steelbook 4K + Blu-ray · booklet 116 pagine, poster, 4 card</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HC3SMMST?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 11 novembre 2026</span>
-        <span class="title">Rambo · Icon Collection</span>
-        <span class="meta">Cofanetto 5 film in 4K UHD</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HCWF37C1?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 12 novembre 2026</span>
-        <span class="title">Harry Potter 25° Anniversario</span>
-        <span class="meta">Library Case · 9 steelbook · 8 film 4K UHD + Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0H4MPK965?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 12 novembre 2026</span>
-        <span class="title">Sentieri selvaggi</span>
-        <span class="meta">4K UHD · Dolby Vision · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0H4MLKSXC?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 12 novembre 2026</span>
-        <span class="title">Eyes Wide Shut</span>
-        <span class="meta">4K UHD + Blu-ray · Dolby Vision · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HL9FNZSB?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 12 novembre 2026</span>
-        <span class="title">L'odio</span>
-        <span class="meta">4K UHD + Blu-ray + booklet · primo 4K in Italia · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HL9JZS3X?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 12 novembre 2026</span>
-        <span class="title">Django (1966)</span>
-        <span class="meta">CG 4K Icons · primo 4K in Italia · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HC3KHM3W?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 18 novembre 2026</span>
-        <span class="title">1997: Fuga da New York · Icon Collection</span>
-        <span class="meta">4K UHD + Blu-ray · steelbook + metal card</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HMX8G34H?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 18 novembre 2026</span>
-        <span class="title">Odissea · Ultimate Collector's Edition</span>
-        <span class="meta">Steelbook 3 dischi, libro, poster · 4K UHD · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HMX871TB?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 18 novembre 2026</span>
-        <span class="title">Odissea · Steelbook</span>
-        <span class="meta">4K UHD + Blu-ray + disco bonus · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://link.amazon/B07MWrpVN" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 18 novembre 2026</span>
-        <span class="title">Odissea · Steelbook Esclusiva Amazon</span>
-        <span class="meta">4K UHD + 2 Blu-ray · edizione limitata · tornata disponibile</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HMXHBGNK?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 18 novembre 2026</span>
-        <span class="title">Odissea · 4K standard</span>
-        <span class="meta">4K UHD + 2 Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HJZSP9SC?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 18 novembre 2026</span>
-        <span class="title">Hook – Capitan Uncino</span>
-        <span class="meta">Steelbook 4K · 35° anniversario</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HK8H514P?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 24 novembre 2026</span>
-        <span class="title">Michael · Steelbook</span>
-        <span class="meta">4K UHD + Blu-ray · artwork inedito</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HK8FS3ND?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 24 novembre 2026</span>
-        <span class="title">Michael · Icon Edition</span>
-        <span class="meta">Steelbook 4K + Blu-ray · slipcase, booklet, poster, 6 card</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HC384BQR?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 25 novembre 2026</span>
-        <span class="title">Il cacciatore · Icon Collection</span>
-        <span class="meta">4K UHD + Blu-ray · steelbook + metal card</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HGRNTYL5?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 1 dicembre 2026</span>
-        <span class="title">Il Corvo</span>
-        <span class="meta">4K UHD + Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HN7SKML7?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 3 dicembre 2026</span>
-        <span class="title">Mutiny – Inverti la rotta</span>
-        <span class="meta">Steelbook 4K + Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HN7JHGKM?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 10 dicembre 2026</span>
-        <span class="title">Die Hard 3 · Duri a morire</span>
-        <span class="meta">Steelbook 4K UHD</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HN7MW9V9?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 10 dicembre 2026</span>
-        <span class="title">Die Hard 2 · 58 minuti per morire</span>
-        <span class="meta">Steelbook 4K UHD + Blu-ray</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HN7NV1M8?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 10 dicembre 2026</span>
-        <span class="title">Die Hard · Trappola di cristallo</span>
-        <span class="meta">4K UHD · Eagle Pictures · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://link.amazon/B02E4JYGp" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 15 dicembre 2026</span>
-        <span class="title">Scream 30° Anniversario</span>
-        <span class="meta">Collector's Edition · 4K UHD + Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HN7LQ489?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 15 dicembre 2026</span>
-        <span class="title">Millennium Actress</span>
-        <span class="meta">4K + Blu-ray · Anime Factory · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HLDZPT7C?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 16 dicembre 2026</span>
-        <span class="title">Spider-Man: Brand New Day · Steelbook A</span>
-        <span class="meta">4K UHD + Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HLDWW6YD?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 16 dicembre 2026</span>
-        <span class="title">Spider-Man: Brand New Day · Steelbook B</span>
-        <span class="meta">4K UHD + Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HRZBJRHB?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 14 gennaio 2027</span>
-        <span class="title">Avatar: Fuoco e cenere · Digipack</span>
-        <span class="meta">4K UHD + Blu-ray + 2 bonus · Dolby Vision · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HRZVMZ5H?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 14 gennaio 2027</span>
-        <span class="title">Resident Evil · Steelbook</span>
-        <span class="meta">4K UHD + Blu-ray · Zach Cregger</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HN7PSY9Y?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 16 dicembre 2026</span>
-        <span class="title">Lawrence d'Arabia</span>
-        <span class="meta">2 4K UHD + 2 Blu-ray · Dolby Vision · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/s?k=King+Kong+steelbook+4K&i=dvd&tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 25 gennaio 2027</span>
-        <span class="title">King Kong · Steelbook</span>
-        <span class="meta">4K UHD + Blu-ray + Blu-ray bonus · versione cinema ed estesa · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HRLFS6B4?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 25 gennaio 2027</span>
-        <span class="title">Twister · Steelbook</span>
-        <span class="meta">4K UHD + Blu-ray · Dolby Atmos · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HRL3968S?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 25 gennaio 2027</span>
-        <span class="title">Oppenheimer · Steelbook</span>
-        <span class="meta">4K UHD + Blu-ray + Blu-ray bonus · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HN7QGFR6?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 28 gennaio 2027</span>
-        <span class="title">Trainspotting · Steelbook</span>
-        <span class="meta">4K UHD + Blu-ray · 30° anniversario · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HWRK1DFL?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 10 febbraio 2027</span>
-        <span class="title">Obsession · Collector's "So So So Special"</span>
-        <span class="meta">Steelbook 4K UHD + Blu-ray · card, poster, booklet</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HWR9T3GF?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 10 febbraio 2027</span>
-        <span class="title">Obsession · Steelbook "One Wish Willow"</span>
-        <span class="meta">Steelbook 4K UHD + Blu-ray</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HVP8F9S9?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscita 10 febbraio 2027</span>
-        <span class="title">Ice Cream Man · Limited Edition</span>
-        <span class="meta">Steelbook 4K UHD + Blu-ray + booklet</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HLQCM1QJ?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Data da annunciare</span>
-        <span class="title">House of the Dragon · Stagione 3</span>
-        <span class="meta">Steelbook 4K UHD</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-  </section>
+<nav class="bar" id="bar" aria-label="Filtra le uscite"><div class="in" id="chips"></div></nav>
+<section class="in" aria-label="Tutte le uscite">
+  <label class="find" id="cerca"><input id="q" type="search" placeholder="Cerca un film" aria-label="Cerca un film" autocomplete="off"></label>
+  <p class="sr" id="stato" role="status"></p>
+  <div id="lista"></div>
+  <noscript><p class="vuoto">Trovi tutti i titoli nella <a href="https://www.amazon.it/shop/paginafaceb0e">vetrina Amazon</a>.</p></noscript>
+</section>
+<div class="avviso" id="avviso" role="status"></div>
+<footer><div class="in">In qualità di Affiliato Amazon ricevo un guadagno dagli acquisti idonei. Prezzi e date possono cambiare: fa fede la pagina Amazon.</div></footer>
 
-  <section class="list" aria-labelledby="s2">
-    <h2 class="sec" id="s2">Già disponibili</h2>
-    <a class="item" href="https://www.amazon.it/dp/B0DB65Z1V3?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Già disponibile</span>
-        <span class="title">Trainspotting · Steelbook UK</span>
-        <span class="meta">4K UHD + Blu-ray · solo audio inglese</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HH9C9JP6?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscito il 14 ottobre 2026</span>
-        <span class="title">Mrs. Doubtfire – Mammo per sempre</span>
-        <span class="meta">4K UHD + Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-    <a class="item" href="https://www.amazon.it/dp/B0HH98MXYY?tag=paginafaceb0e-21" target="_blank" rel="noopener sponsored">
-      <span class="spine"></span>
-      <span class="info">
-        <span class="date">Uscito il 14 ottobre 2026</span>
-        <span class="title">L'attimo fuggente</span>
-        <span class="meta">Steelbook 4K UHD + Blu-ray · ITA</span>
-      </span>
-      <span class="go">Amazon</span>
-    </a>
-  </section>
+<script>
+/* ============ ELENCO TITOLI ============
+Per aggiungere un titolo basta una riga qui, in qualunque punto: la pagina ordina da sola
+(dalla data più lontana alla più vecchia) e sposta da sola i titoli da "In arrivo" a "Già uscite".
+  titolo, info, link  obbligatori
+  data     "AAAA-MM-GG" di uscita; "" = data da annunciare
+  post     "AAAA-MM-GG" del post Instagram: dalle 19:30 di quel giorno il titolo va in apertura
+           (altro orario: "AAAA-MM-GGT21:00")
+  img      file in cover/ (webp, sfondo trasparente, max 900x720); se manca compare il titolo su giallo
+  colore   colore dominante della copertina
+  bianco   true se la foto ha lo sfondo bianco
+  largo    true se l'immagine è orizzontale;  pieno  true se deve riempire il riquadro
+  nota     frase di Achille sul titolo (solo se lo possiede o lo ha provato)
+  uscito   true se è già in vendita ma non ha una data
+*/
+const TITOLI=[
+  {"titolo": "House of the Dragon · Stagione 3", "info": "Steelbook 4K UHD", "data": "", "link": "https://www.amazon.it/dp/B0HLQCM1QJ?tag=paginafaceb0e-21", "img": "house-of-the-dragon-stagione-3.webp", "colore": "#96643d"},
+  {"titolo": "Trainspotting · Steelbook UK", "info": "4K UHD + Blu-ray · solo audio inglese", "data": "", "link": "https://www.amazon.it/dp/B0DB65Z1V3?tag=paginafaceb0e-21", "uscito": true, "img": "trainspotting-steelbook-uk.webp", "colore": "#967956", "largo": true},
+  {"titolo": "Obsession · Collector's \"So So So Special\"", "info": "Steelbook 4K UHD + Blu-ray · card, poster, booklet", "data": "2027-02-10", "link": "https://www.amazon.it/dp/B0HWRK1DFL?tag=paginafaceb0e-21", "post": "2026-12-21", "img": "obsession-collector-s-so-so-so-special.webp", "colore": "#964a3a", "bianco": true, "largo": true},
+  {"titolo": "Obsession · Steelbook \"One Wish Willow\"", "info": "Steelbook 4K UHD + Blu-ray", "data": "2027-02-10", "link": "https://www.amazon.it/dp/B0HWR9T3GF?tag=paginafaceb0e-21", "img": "obsession-steelbook-one-wish-willow.webp", "colore": "#965b41"},
+  {"titolo": "Ice Cream Man · Limited Edition", "info": "Steelbook 4K UHD + Blu-ray + booklet", "data": "2027-02-10", "link": "https://www.amazon.it/dp/B0HVP8F9S9?tag=paginafaceb0e-21", "post": "2026-12-22", "img": "ice-cream-man-limited-edition.webp", "colore": "#949694", "pieno": true},
+  {"titolo": "Trainspotting · Steelbook", "info": "4K UHD + Blu-ray · 30° anniversario · ITA", "data": "2027-01-28", "link": "https://www.amazon.it/dp/B0HN7QGFR6?tag=paginafaceb0e-21", "img": "trainspotting-steelbook.webp", "colore": "#965638"},
+  {"titolo": "King Kong · Steelbook", "info": "4K UHD + Blu-ray + Blu-ray bonus · versione cinema ed estesa · ITA", "data": "2027-01-25", "link": "https://www.amazon.it/s?k=King+Kong+steelbook+4K&i=dvd&tag=paginafaceb0e-21", "post": "2026-12-23", "img": "king-kong-steelbook.webp", "colore": "#968a75"},
+  {"titolo": "Twister · Steelbook", "info": "4K UHD + Blu-ray · Dolby Atmos · ITA", "data": "2027-01-25", "link": "https://www.amazon.it/dp/B0HRLFS6B4?tag=paginafaceb0e-21", "post": "2026-12-24", "img": "twister-steelbook.webp", "colore": "#96774e", "largo": true},
+  {"titolo": "Oppenheimer · Steelbook", "info": "4K UHD + Blu-ray + Blu-ray bonus · ITA", "data": "2027-01-25", "link": "https://www.amazon.it/dp/B0HRL3968S?tag=paginafaceb0e-21", "post": "2026-12-27", "img": "oppenheimer-steelbook.webp", "colore": "#96561e", "bianco": true, "largo": true},
+  {"titolo": "Avatar: Fuoco e cenere · Digipack", "info": "4K UHD + Blu-ray + 2 bonus · Dolby Vision · ITA", "data": "2027-01-14", "link": "https://www.amazon.it/dp/B0HRZBJRHB?tag=paginafaceb0e-21", "post": "2026-12-28", "img": "avatar-fuoco-e-cenere-digipack.webp", "colore": "#96715f", "bianco": true, "largo": true},
+  {"titolo": "Resident Evil · Steelbook", "info": "4K UHD + Blu-ray · Zach Cregger", "data": "2027-01-14", "link": "https://www.amazon.it/dp/B0HRZVMZ5H?tag=paginafaceb0e-21", "post": "2026-12-29", "img": "resident-evil-steelbook.webp", "colore": "#965826"},
+  {"titolo": "Spider-Man: Brand New Day · Steelbook A", "info": "4K UHD + Blu-ray · ITA", "data": "2026-12-16", "link": "https://www.amazon.it/dp/B0HLDZPT7C?tag=paginafaceb0e-21", "img": "spider-man-brand-new-day-steelbook-a.webp", "colore": "#966359"},
+  {"titolo": "Spider-Man: Brand New Day · Steelbook B", "info": "4K UHD + Blu-ray · ITA", "data": "2026-12-16", "link": "https://www.amazon.it/dp/B0HLDWW6YD?tag=paginafaceb0e-21", "img": "spider-man-brand-new-day-steelbook-b.webp", "colore": "#968277"},
+  {"titolo": "Lawrence d'Arabia", "info": "2 4K UHD + 2 Blu-ray · Dolby Vision · ITA", "data": "2026-12-16", "link": "https://www.amazon.it/dp/B0HN7PSY9Y?tag=paginafaceb0e-21", "img": "lawrence-d-arabia.webp", "colore": "#96833f"},
+  {"titolo": "Scream 30° Anniversario", "info": "Collector's Edition · 4K UHD + Blu-ray · ITA", "data": "2026-12-15", "link": "https://link.amazon/B02E4JYGp"},
+  {"titolo": "Millennium Actress", "info": "4K + Blu-ray · Anime Factory · ITA", "data": "2026-12-15", "link": "https://www.amazon.it/dp/B0HN7LQ489?tag=paginafaceb0e-21", "img": "millennium-actress.webp", "colore": "#96422a"},
+  {"titolo": "Die Hard 3 · Duri a morire", "info": "Steelbook 4K UHD", "data": "2026-12-10", "link": "https://www.amazon.it/dp/B0HN7JHGKM?tag=paginafaceb0e-21", "img": "die-hard-3-duri-a-morire.webp", "colore": "#967257"},
+  {"titolo": "Die Hard 2 · 58 minuti per morire", "info": "Steelbook 4K UHD + Blu-ray", "data": "2026-12-10", "link": "https://www.amazon.it/dp/B0HN7MW9V9?tag=paginafaceb0e-21", "img": "die-hard-2-58-minuti-per-morire.webp", "colore": "#6f8896"},
+  {"titolo": "Die Hard · Trappola di cristallo", "info": "4K UHD · Eagle Pictures · ITA", "data": "2026-12-10", "link": "https://www.amazon.it/dp/B0HN7NV1M8?tag=paginafaceb0e-21", "img": "die-hard-trappola-di-cristallo.webp", "colore": "#963923"},
+  {"titolo": "Mutiny – Inverti la rotta", "info": "Steelbook 4K + Blu-ray · ITA", "data": "2026-12-03", "link": "https://www.amazon.it/dp/B0HN7SKML7?tag=paginafaceb0e-21", "img": "mutiny-inverti-la-rotta.webp", "colore": "#95826f", "bianco": true, "largo": true},
+  {"titolo": "Il Corvo", "info": "4K UHD + Blu-ray · ITA", "data": "2026-12-01", "link": "https://www.amazon.it/dp/B0HGRNTYL5?tag=paginafaceb0e-21", "img": "il-corvo.webp", "colore": "#963d38"},
+  {"titolo": "Il cacciatore · Icon Collection", "info": "4K UHD + Blu-ray · steelbook + metal card", "data": "2026-11-25", "link": "https://www.amazon.it/dp/B0HC384BQR?tag=paginafaceb0e-21", "img": "il-cacciatore-icon-collection.webp", "colore": "#967170", "pieno": true, "largo": true},
+  {"titolo": "Michael · Steelbook", "info": "4K UHD + Blu-ray · artwork inedito", "data": "2026-11-24", "link": "https://www.amazon.it/dp/B0HK8H514P?tag=paginafaceb0e-21", "img": "michael-steelbook.webp", "colore": "#963127"},
+  {"titolo": "Michael · Icon Edition", "info": "Steelbook 4K + Blu-ray · slipcase, booklet, poster, 6 card", "data": "2026-11-24", "link": "https://www.amazon.it/dp/B0HK8FS3ND?tag=paginafaceb0e-21", "img": "michael-icon-edition.webp", "colore": "#96392e", "bianco": true, "largo": true},
+  {"titolo": "1997: Fuga da New York · Icon Collection", "info": "4K UHD + Blu-ray · steelbook + metal card", "data": "2026-11-18", "link": "https://www.amazon.it/dp/B0HC3KHM3W?tag=paginafaceb0e-21", "img": "1997-fuga-da-new-york-icon-collection.webp", "colore": "#967c87", "pieno": true, "largo": true},
+  {"titolo": "Odissea · Ultimate Collector's Edition", "info": "Steelbook 3 dischi, libro, poster · 4K UHD · ITA", "data": "2026-11-18", "link": "https://www.amazon.it/dp/B0HMX8G34H?tag=paginafaceb0e-21", "img": "odissea-ultimate-collector-s-edition.webp", "colore": "#728496", "bianco": true, "largo": true},
+  {"titolo": "Odissea · Steelbook", "info": "4K UHD + Blu-ray + disco bonus · ITA", "data": "2026-11-18", "link": "https://www.amazon.it/dp/B0HMX871TB?tag=paginafaceb0e-21", "img": "odissea-steelbook.webp", "colore": "#7e8496"},
+  {"titolo": "Odissea · Steelbook Esclusiva Amazon", "info": "4K UHD + 2 Blu-ray · edizione limitata · tornata disponibile", "data": "2026-11-18", "link": "https://link.amazon/B07MWrpVN", "img": "odissea-steelbook-esclusiva-amazon.webp", "colore": "#337896"},
+  {"titolo": "Odissea · 4K standard", "info": "4K UHD + 2 Blu-ray · ITA", "data": "2026-11-18", "link": "https://www.amazon.it/dp/B0HMXHBGNK?tag=paginafaceb0e-21", "img": "odissea-4k-standard.webp", "colore": "#965334"},
+  {"titolo": "Hook – Capitan Uncino", "info": "Steelbook 4K · 35° anniversario", "data": "2026-11-18", "link": "https://www.amazon.it/dp/B0HJZSP9SC?tag=paginafaceb0e-21", "img": "hook-capitan-uncino.webp", "colore": "#698e96", "pieno": true, "largo": true},
+  {"titolo": "Harry Potter 25° Anniversario", "info": "Library Case · 9 steelbook · 8 film 4K UHD + Blu-ray · ITA", "data": "2026-11-12", "link": "https://www.amazon.it/dp/B0HCWF37C1?tag=paginafaceb0e-21", "img": "harry-potter-25-anniversario.webp", "colore": "#96816e", "bianco": true, "largo": true},
+  {"titolo": "Sentieri selvaggi", "info": "4K UHD · Dolby Vision · ITA", "data": "2026-11-12", "link": "https://www.amazon.it/dp/B0H4MPK965?tag=paginafaceb0e-21", "img": "sentieri-selvaggi.webp", "colore": "#964f21"},
+  {"titolo": "Eyes Wide Shut", "info": "4K UHD + Blu-ray · Dolby Vision · ITA", "data": "2026-11-12", "link": "https://www.amazon.it/dp/B0H4MLKSXC?tag=paginafaceb0e-21", "img": "eyes-wide-shut.webp", "colore": "#967b4e"},
+  {"titolo": "L'odio", "info": "4K UHD + Blu-ray + booklet · primo 4K in Italia · ITA", "data": "2026-11-12", "link": "https://www.amazon.it/dp/B0HL9FNZSB?tag=paginafaceb0e-21", "img": "l-odio.webp", "colore": "#966061"},
+  {"titolo": "Django (1966)", "info": "CG 4K Icons · primo 4K in Italia · ITA", "data": "2026-11-12", "link": "https://www.amazon.it/dp/B0HL9JZS3X?tag=paginafaceb0e-21", "img": "django-1966.webp", "colore": "#965e56"},
+  {"titolo": "Rambo · Icon Collection", "info": "Cofanetto 5 film in 4K UHD", "data": "2026-11-11", "link": "https://www.amazon.it/dp/B0HC3SMMST?tag=paginafaceb0e-21", "img": "rambo-icon-collection.webp", "colore": "#966050", "pieno": true, "largo": true},
+  {"titolo": "Shrek · Steelbook 25° anniversario", "info": "4K UHD + Blu-ray", "data": "2026-11-10", "link": "https://www.amazon.it/dp/B0HK8DHC4D?tag=paginafaceb0e-21", "img": "shrek-steelbook-25-anniversario.webp", "colore": "#949660"},
+  {"titolo": "Shrek · Collector's 25° anniversario", "info": "Steelbook 4K + Blu-ray · booklet 116 pagine, poster, 4 card", "data": "2026-11-10", "link": "https://www.amazon.it/dp/B0HK8FMZLR?tag=paginafaceb0e-21", "img": "shrek-collector-s-25-anniversario.webp", "colore": "#919666", "bianco": true, "largo": true},
+  {"titolo": "Terminator 2 · Icon Collection", "info": "4K UHD + 3 Blu-ray · steelbook + metal card", "data": "2026-11-04", "link": "https://www.amazon.it/dp/B0HC3VF3HD?tag=paginafaceb0e-21", "img": "terminator-2-icon-collection.webp", "colore": "#96755b", "pieno": true, "largo": true},
+  {"titolo": "Venerdì 13", "info": "Steelbook 4K UHD", "data": "2026-10-29", "link": "https://www.amazon.it/dp/B0HCCG182H?tag=paginafaceb0e-21", "img": "venerdi-13.webp", "colore": "#96717b"},
+  {"titolo": "Intervista col vampiro", "info": "Steelbook 4K UHD", "data": "2026-10-29", "link": "https://www.amazon.it/dp/B0HCCD3YMB?tag=paginafaceb0e-21", "img": "intervista-col-vampiro.webp", "colore": "#965a5b"},
+  {"titolo": "La piccola bottega degli orrori", "info": "Steelbook 4K Ultimate Collector's", "data": "2026-10-29", "link": "https://www.amazon.it/dp/B0HCCKVF18?tag=paginafaceb0e-21", "img": "la-piccola-bottega-degli-orrori.webp", "colore": "#6e965b", "pieno": true, "largo": true},
+  {"titolo": "80's Horror Collection", "info": "5 steelbook 4K UHD in cofanetto", "data": "2026-10-29", "link": "https://www.amazon.it/dp/B0HCCQRC7J?tag=paginafaceb0e-21", "img": "80-s-horror-collection.webp", "colore": "#96654f", "bianco": true, "largo": true},
+  {"titolo": "Robin Hood · Icon Collection", "info": "4K UHD + Blu-ray · steelbook + metal card", "data": "2026-10-28", "link": "https://www.amazon.it/dp/B0HC3HBC7R?tag=paginafaceb0e-21", "img": "robin-hood-icon-collection.webp", "colore": "#967d69", "pieno": true, "largo": true},
+  {"titolo": "Apocalypse Now · Icon Collection", "info": "4 dischi 4K UHD · steelbook + metal card + slipcase", "data": "2026-10-28", "link": "https://www.amazon.it/dp/B0HC3DJ46J?tag=paginafaceb0e-21", "img": "apocalypse-now-icon-collection.webp", "colore": "#965f43", "pieno": true, "largo": true},
+  {"titolo": "Ritorno al Futuro · La Trilogia", "info": "Steelbook limitata · 3 4K UHD + 5 Blu-ray · ITA", "data": "2026-10-26", "link": "https://www.amazon.it/dp/B0HGY41YFB?tag=paginafaceb0e-21", "img": "ritorno-al-futuro-la-trilogia.webp", "colore": "#967579"},
+  {"titolo": "Pet Sematary · Cimitero vivente", "info": "Steelbook 4K UHD + Blu-ray · ITA", "data": "2026-10-26", "link": "https://www.amazon.it/dp/B0H98Z3G4L?tag=paginafaceb0e-21", "img": "pet-sematary-cimitero-vivente.webp", "colore": "#708096", "bianco": true, "largo": true},
+  {"titolo": "Un lupo mannaro americano a Londra", "info": "Steelbook 45° anniversario · 4K UHD + Blu-ray", "data": "2026-10-26", "link": "https://www.amazon.it/dp/B0HG1BBNVC?tag=paginafaceb0e-21", "img": "un-lupo-mannaro-americano-a-londra.webp", "colore": "#966060"},
+  {"titolo": "L'ululato · The Howling", "info": "Limited Midnight Classics · 4K + Blu-ray + CD", "data": "2026-10-26", "link": "https://www.amazon.it/dp/B0H6PW14T3?tag=paginafaceb0e-21", "img": "l-ululato-the-howling.webp", "colore": "#961126"},
+  {"titolo": "Mrs. Doubtfire – Mammo per sempre", "info": "4K UHD + Blu-ray · ITA", "data": "2026-10-14", "link": "https://www.amazon.it/dp/B0HH9C9JP6?tag=paginafaceb0e-21", "img": "mrs-doubtfire-mammo-per-sempre.webp", "colore": "#647e96"},
+  {"titolo": "L'attimo fuggente", "info": "Steelbook 4K UHD + Blu-ray · ITA", "data": "2026-10-14", "link": "https://www.amazon.it/dp/B0HH98MXYY?tag=paginafaceb0e-21", "img": "l-attimo-fuggente.webp", "colore": "#966b5a"}
+];
+</script>
+<script>
+try{
+if(typeof TITOLI==='undefined')throw Error('elenco non valido');
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MESI='gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(' ');
+const giorno=s=>{const[a,m,g]=s.split('-');return new Date(a,m-1,g)};
+const ora=new Date(),oggi=new Date(ora.getFullYear(),ora.getMonth(),ora.getDate());
+const F='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
+for(const t of TITOLI){t.info=t.info||'';t.data=/^\d{4}-\d\d-\d\d$/.test(t.data)?t.data:'';t.gg=t.data?Math.round((giorno(t.data)-oggi)/864e5):null;t.fuori=!!t.uscito||(t.gg!==null&&t.gg<=0);t.steel=/steelbook/i.test(t.titolo+t.info)}
+const estesa=t=>{const d=giorno(t.data);return d.getDate()+' '+MESI[d.getMonth()]+(d.getFullYear()!==oggi.getFullYear()?' '+d.getFullYear():'')};
+const breve=t=>{const d=giorno(t.data);return d.getDate()+' '+MESI[d.getMonth()]};
+const tra=t=>t.gg===1?'domani':`tra ${t.gg} giorni`;
+const quando=t=>t.uscito?'Già disponibile':!t.data?'Data da annunciare':t.gg===0?'Disponibile da oggi':t.gg<0?'Uscito il '+estesa(t):t.gg<=21?`${breve(t)}, ${tra(t)}`:'Esce il '+breve(t);
+const nome=t=>{const[a,...b]=t.titolo.split(' · ');return esc(a)+(b.length?` <small>${esc(b.join(' · '))}</small>`:'')};
+const cta=t=>t.fuori?'Vedi su Amazon':'Preordina';
+const attr=t=>`href="${esc(t.link)}" target="_blank" rel="noopener sponsored" style="--c:${esc(t.colore||'#555')}"`;
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const s=i.closest('.shelf');if(s){s.className='shelf testo';s.textContent=i.dataset.t}else i.closest('.pic')?.remove()},true);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const chiave=t=>norm(t.titolo).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const manda=t=>`<button class="manda" type="button" data-k="${chiave(t)}" aria-label="Manda ${esc(t.titolo)} a un amico"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg></span></button>`;
+const nota=t=>t.nota?`<p class="nota"><b>Achille:</b> ${esc(t.nota)}</p>`:'';
+const mensola=(t,l=1)=>t.img?`<div class="shelf ${t.pieno?'pieno':t.bianco?'bianco':''}"><img src="cover/${esc(t.img)}" alt="" data-t="${esc(t.titolo)}" ${l?'loading="lazy"':''} decoding="async"></div>`:`<div class="shelf testo">${esc(t.titolo)}</div>`;
 
-  <footer>In qualità di Affiliato Amazon ricevo un guadagno dagli acquisti idonei. I prezzi e le date possono cambiare: fa fede la pagina Amazon.</footer>
-</div>
+/* Ultimo post in apertura, i precedenti nella striscia */
+const uscita=t=>{const[g,o]=t.post.split('T'),d=giorno(g),[h,m]=(o||'19:30').split(':');d.setHours(h,m);return d};
+let post=TITOLI.filter(t=>t.post&&uscita(t)<=ora).sort((a,b)=>b.post.localeCompare(a.post));
+if(!post.length)post=TITOLI.filter(t=>!t.fuori&&t.img).slice(0,1);
+const chiesto=new URLSearchParams(location.search).get('t'),diretto=chiesto&&TITOLI.find(t=>chiave(t)===chiesto);
+if(diretto)post=[diretto,...post.filter(t=>t!==diretto)];
+const p=post[0];
+if(p){$('hero').style.setProperty('--c',p.colore||'#555');
+$('now').innerHTML=`<div class="now ${p.bianco?'bianco':''} ${p.largo?'largo':''}">${p.img?`<a class="pic" ${attr(p)} tabindex="-1" aria-hidden="true"><div class="float"><img src="cover/${esc(p.img)}" alt="" fetchpriority="high">${p.bianco?'':`<div class="foil" style="--m:url('cover/${esc(p.img)}')"><i></i></div>`}</div></a>`:''}
+<div><div class="lab">${p!==diretto&&p.post&&ora-uscita(p)<7*864e5?"Nell'ultimo post":'In evidenza'}</div><h2>${nome(p)}</h2><p>${esc(p.info)}<br>${p.data&&!p.fuori?(p.gg===1?'Esce domani, '+breve(p):'Esce il '+estesa(p)+(p.gg<=30?' ('+tra(p)+')':'')):quando(p)}</p>${nota(p)}<div class="fila"><a class="btn" ${attr(p)}>${p.fuori?'Vedi su Amazon':'Preordina su Amazon'}${F}</a>${manda(p)}</div></div></div>`}
+if(post.length>1)$('strip').innerHTML=post.slice(1,9).map(t=>`<a ${attr(t)}>${mensola(t,0)}<b>${esc(t.titolo)}</b></a>`).join('');else $('rail').remove();
+
+/* Le uscite più vicine: quelle dei prossimi 7 giorni, altrimenti le prossime in calendario */
+{const v=TITOLI.filter(t=>t.gg!==null&&t.gg>=0).sort((a,b)=>a.gg-b.gg),s=v.filter(t=>t.gg<=7),l=s.length?s:v.slice(0,5);
+if(l.length){$('prossimeT').textContent=s.length?'In uscita questa settimana':'Le prossime uscite';$('stripP').innerHTML=l.map(t=>`<a ${attr(t)}>${mensola(t)}<div class="when">${t.gg===0?'Da oggi':t.gg===1?'Domani':breve(t)}</div><b>${esc(t.titolo)}</b></a>`).join('')}else $('prossime').remove()}
+
+/* Manda a un amico: condivisione del telefono, altrimenti copia del link */
+let timer;const avviso=m=>{$('avviso').textContent=m;$('avviso').classList.add('su');clearTimeout(timer);timer=setTimeout(()=>$('avviso').classList.remove('su'),3500)};
+document.addEventListener('click',async e=>{const b=e.target.closest('.manda');if(!b)return;const t=TITOLI.find(x=>chiave(x)===b.dataset.k),url=location.origin+location.pathname+'?t='+b.dataset.k;
+  if(navigator.share){try{await navigator.share({title:t.titolo,text:t.titolo+' in 4K',url});return}catch(x){if(x.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);avviso('Link copiato: incollalo dove vuoi')}catch{avviso(url)}});
+
+/* Elenco: linea del tempo unica, dalla data più lontana alla più vecchia */
+const FILTRI=[['Tutte',()=>1],['In arrivo',t=>!t.fuori],['Già uscite',t=>t.fuori],['Steelbook',t=>t.steel]];
+let f=0,tutte=false;const MAX=12;
+const gruppo=t=>t.data?MESI[+t.data.slice(5,7)-1]+' <span>'+t.data.slice(0,4)+'</span>':t.uscito?'Sempre disponibili':'Data da annunciare';
+const peso=t=>t.data?+t.data.replace(/-/g,''):t.uscito?0:1;
+const io='IntersectionObserver'in window?new IntersectionObserver(v=>{for(const e of v)if(e.isIntersecting){e.target.classList.add('entra');io.unobserve(e.target)}},{rootMargin:'0px 0px 40px'}):null;
+function mostra(){
+  const q=norm($('q').value.trim());
+  let l=TITOLI.filter(t=>FILTRI[f][1](t)&&norm(t.titolo+' '+t.info).includes(q)).sort((a,b)=>peso(b)-peso(a));
+  let altre=0;if(!tutte&&!q&&f!==2){const v=l.filter(t=>t.fuori);altre=v.length>MAX+3?v.length-MAX:0;if(altre){const via=new Set(v.slice(MAX));l=l.filter(t=>!via.has(t))}}
+  const g=[];for(const t of l){const k=gruppo(t);if(!g.length||g[g.length-1].k!==k)g.push({k,n:gruppo(t),f:t.fuori,t:[]});g[g.length-1].t.push(t)}
+  $('lista').innerHTML=g.map(x=>{const s=x.t.filter(t=>!t.largo),solo=s.length%2?s[s.length-1]:0;
+    return `<h2 class="mese">${x.n}</h2><div class="grid">`+x.t.map(t=>`<article class="card ${t.largo?'largo':''} ${t===solo?'solo':''} ${t.fuori?'su':''}" style="--c:${esc(t.colore||'#555')}">${mensola(t)}${manda(t)}<div class="txt"><div class="when">${quando(t)}</div><h3>${nome(t)}</h3><p>${esc(t.info)}</p>${nota(t)}<a class="btn" ${attr(t)} aria-label="${esc(t.titolo)}: ${cta(t).toLowerCase()}">${cta(t)}${F}</a></div></article>`).join('')+'</div>'}).join('')+(altre?`<button class="btn piu" id="piu" type="button">Mostra altre ${altre} già uscite</button>`:'')||'<p class="vuoto">Nessun titolo trovato.</p><button class="btn" id="azzera" type="button">Mostra tutte le uscite</button>';
+  $('stato').textContent=l.length+altre+(l.length+altre===1?' titolo':' titoli');
+  if($('azzera'))$('azzera').onclick=()=>{f=0;$('q').value='';chip();mostra()};
+  if(altre)$('piu').onclick=()=>{tutte=true;const y=scrollY;mostra();scrollTo({top:y,behavior:'instant'})};
+  if(io)document.querySelectorAll('.card').forEach(c=>io.observe(c));
+}
+function chip(){$('chips').innerHTML=FILTRI.map(([n,fn],i)=>`<button type="button" aria-pressed="${i===f}" data-i="${i}">${n}${i?' '+TITOLI.filter(fn).length:''}</button>`).join('')}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=+b.dataset.i;for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);b.scrollIntoView({inline:'center',block:'nearest'});mostra();const y=$('cerca').parentElement.offsetTop-$('bar').offsetHeight;if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
+$('q').oninput=mostra;
+if(io)new IntersectionObserver(v=>$('hero').classList.toggle('via',!v[0].isIntersecting)).observe($('hero'));
+chip();mostra();
+}catch(e){
+  console.error(e);for(const i of['rail','prossime','bar','cerca'])document.getElementById(i)?.remove();
+  document.getElementById('lista').innerHTML='<p class="vuoto">L\'elenco è in aggiornamento. Intanto trovi i titoli nella <a href="https://www.amazon.it/shop/paginafaceb0e"><u>vetrina Amazon</u></a>.</p>';
+}
+</script>
 </body></html>
