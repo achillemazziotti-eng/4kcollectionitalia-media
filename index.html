@@ -46,6 +46,7 @@ h1{font-size:27px}.ig{font-size:14px;line-height:44px}
 .nota{font-size:15px;line-height:1.35}.nota b{font-weight:700}
 .fila{display:flex;gap:8px;justify-content:center;margin-top:12px}.scheda>.fila{padding-bottom:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#111;color:#fff;font-size:24px;padding:3px 22px 0;min-height:54px;border-radius:6px;white-space:nowrap}
+.scheda .btn{position:relative;overflow:hidden}.lampo{position:absolute;inset:0;background:linear-gradient(108deg,#fff0 32%,#ffffff8c 50%,#fff0 68%);pointer-events:none}
 .btn svg{width:20px;height:20px;margin-top:-3px;transition:transform .2s var(--out)}
 .manda{flex:0 0 54px;height:54px;border-radius:6px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px currentColor}.manda svg{width:21px;height:21px}
 .btn,.manda{transition:transform .1s}.btn:active,.manda:active{transform:scale(.97)}
@@ -325,6 +326,13 @@ $('modo').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=[.
 $('q').oninput=mostra;
 mostra();
 if(!fermo){$('hero').classList.add('arriva');setTimeout(()=>$('hero').classList.remove('arriva'),900)}
+/* link diretto dalle storie (?t=...): finito l'ingresso, due passate di luce sul pulsante e la freccia che avanza (300 ms l'una).
+   Se nel frattempo si cambia film o si tocca il pulsante, il segnale non parte */
+if(diretto&&!fermo){const b=$('scheda').querySelector('.btn');let tocco=false;b.addEventListener('pointerdown',()=>tocco=true,{once:true});
+  const segnala=()=>{if(tocco||!b.isConnected)return;const l=document.createElement('i');l.className='lampo';l.setAttribute('aria-hidden','true');b.append(l);
+    l.animate([{transform:'translateX(-100%)'},{transform:'translateX(100%)'}],{duration:300,easing:'ease-in-out',fill:'both'}).onfinish=()=>l.remove();
+    b.querySelector('svg').animate([{transform:'none'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300,easing:'ease-in-out'})};
+  setTimeout(segnala,900);setTimeout(segnala,1700)}
 }catch(e){
   console.error(e);for(const i of['scena','scheda','tempo','bar','capo'])document.getElementById(i)?.remove();
   document.getElementById('lista').innerHTML='<p class="vuoto">L\'elenco è in aggiornamento. Intanto trovi i titoli nella <a href="https://www.amazon.it/shop/paginafaceb0e"><u>vetrina Amazon</u></a>.</p>';
